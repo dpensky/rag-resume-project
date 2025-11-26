@@ -1,6 +1,8 @@
 import sys
 from index import index
-from llama_index.core import QueryEngine
+# from llama_index.core import QueryEngine
+# from llama_index.core.query_engine import QueryEngine
+# from llama_index.core.base.base_query_engine import BaseQueryEngine
 
 if len(sys.argv) < 2:
     print("Usage: python query.py \"Your question here\"")

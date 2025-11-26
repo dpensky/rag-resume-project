@@ -15,7 +15,7 @@ Settings.embed_model = HuggingFaceEmbedding(
 )
 
 # 2. Use Groq's Llama-3–70B or Mixtral (change as you like)
-Settings.llm = Groq(model="llama3-70b-8192", api_key=os.getenv("GROQ_API_KEY"))
+Settings.llm = Groq(model="llama-3.3-70b-versatile", api_key=os.getenv("GROQ_API_KEY"))
 
 # 3. Load documents
 print("Loading documents...")
@@ -27,7 +27,7 @@ nodes = splitter.get_nodes_from_documents(documents)
 
 # 5. Set up Chroma (in-memory for now, persists automatically)
 chroma_client = chromadb.PersistentClient(path="./chroma_db")
-chroma_collection = chroma_client.create_collection("rag_resume_demo")
+chroma_collection = chroma_client.get_or_create_collection("rag_resume_demo")
 
 vector_store = ChromaVectorStore(chroma_collection=chroma_collection)
 index = VectorStoreIndex(nodes=nodes, vector_store=vector_store)
